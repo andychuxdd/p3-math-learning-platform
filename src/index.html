@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="junior">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>荃灣公立何傳耀紀念小學 — 數學科 三年級 網上自學平台</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- 頂部導覽列（初小 P1–P3 與高小 P4–P6 於登入時依年級嚴格鎖定主題） -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="nav-home-brand" title="返回單元主頁">
+        <img id="brand-mascot-img" class="brand-avatar" src="./assets/images/mascot_junior.png" alt="角色頭像" />
+        <div>
+          <div class="brand-school">荃灣公立何傳耀紀念小學</div>
+          <div class="brand-title" id="brand-mode-title">數學科 三年級 網上自學平台</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="locked-zone-badge" id="locked-zone-indicator" style="display:none;">
+          🌿 初小森林戰區 (小一至小三)
+        </span>
+        <button type="button" class="btn btn-ghost" id="btn-change-avatar-nav" style="display:none;" title="更換出戰角色">
+          🎭 角色
+        </button>
+        <button type="button" class="btn btn-ghost" id="btn-records-nav" style="display:none;">
+          📋 作答紀錄
+        </button>
+        <button type="button" class="btn btn-ghost" id="btn-leaderboard-nav" style="display:none;">
+          🏆 排行榜
+        </button>
+        <button type="button" class="btn btn-ghost" id="btn-toggle-sound" title="開關音效">
+          🔊 音效
+        </button>
+        <button type="button" class="btn btn-ghost" id="btn-logout" style="display:none;">
+          登出
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容動態掛載區 -->
+  <main class="container" id="app-root"></main>
+
+  <!-- 本地開發專用私密學生名單（受 .gitignore 保護，部署至 GitHub Pages 時不存在且自動靜默略過） -->
+  <script src="../raw_uploads/private_students/local_dev_students.js" onerror="/* GitHub Pages 模式：由 Google Apps Script 雲端驗證登入 */"></script>
+
+  <!-- 核心模組與各單元題庫 -->
+  <script src="./js/config.js"></script>
+  <script src="./data/units.js"></script>
+  <script src="./data/units_3_4.js"></script>
+  <script src="./data/units_5_6.js"></script>
+  <script src="./data/unit_7.js"></script>
+  <script src="./js/visuals.js"></script>
+  <script src="./js/fx.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

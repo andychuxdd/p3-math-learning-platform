@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+  <defs><radialGradient id="bg4" cx="50%" cy="40%" r="65%"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="55%" stop-color="#93c5fd"/><stop offset="100%" stop-color="#1d4ed8"/></radialGradient></defs>
+  <rect width="320" height="320" rx="48" fill="url(#bg4)"/>
+  <circle cx="95" cy="78" r="32" fill="#f59e0b" stroke="#92400e" stroke-width="6"/>
+  <circle cx="225" cy="78" r="32" fill="#f59e0b" stroke="#92400e" stroke-width="6"/>
+  <rect x="148" y="42" width="24" height="36" rx="6" fill="#d97706" stroke="#92400e" stroke-width="5"/>
+  <rect x="128" y="34" width="64" height="14" rx="7" fill="#fbbf24" stroke="#92400e" stroke-width="4"/>
+  <ellipse cx="112" cy="268" rx="28" ry="16" fill="#92400e"/><ellipse cx="208" cy="268" rx="28" ry="16" fill="#92400e"/>
+  <circle cx="160" cy="172" r="94" fill="#fbbf24" stroke="#92400e" stroke-width="8"/>
+  <circle cx="160" cy="172" r="76" fill="#fffbeb" stroke="#b45309" stroke-width="4"/>
+  <g stroke="#92400e" stroke-width="4" stroke-linecap="round">
+    <line x1="160" y1="104" x2="160" y2="116"/><line x1="160" y1="228" x2="160" y2="240"/>
+    <line x1="92" y1="172" x2="104" y2="172"/><line x1="216" y1="172" x2="228" y2="172"/>
+  </g>
+  <circle cx="130" cy="152" r="14" fill="#1e293b"/><circle cx="134" cy="148" r="4.5" fill="#38bdf8"/>
+  <circle cx="190" cy="152" r="14" fill="#1e293b"/><circle cx="194" cy="148" r="4.5" fill="#38bdf8"/>
+  <path d="M114 134 L144 142 M206 134 L176 142" stroke="#7c2d12" stroke-width="5" stroke-linecap="round"/>
+  <line x1="160" y1="178" x2="120" y2="198" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>
+  <line x1="160" y1="178" x2="208" y2="166" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="160" cy="178" r="9" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/>
+  <path d="M136 206 Q160 224 184 206" stroke="#92400e" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg>
