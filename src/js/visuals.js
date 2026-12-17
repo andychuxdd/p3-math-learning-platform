@@ -288,31 +288,31 @@
 
   function renderDashedLinesSelect(v) {
     if (v.variant === "q5") {
-      // 5 條標號虛線：A(左上向右斜)、B(橫線)、C(右下向右斜，與A平行!)、D(左斜向上)、E(垂直線)
+      // 5 條完全同色同粗細的黑色虛線：a 與 b 互相平行（向量皆為 +40, +95），其餘 c, d, e 不平行
       return `<div class="math-stage"><svg viewBox="0 0 300 185" style="width:min(100%, 300px);max-height:180px;">
-        <line x1="78" y1="20" x2="118" y2="115" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 4"/><text x="64" y="28" font-size="15" font-weight="900" fill="#dc2626">a</text>
-        <line x1="144" y1="68" x2="184" y2="163" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 4"/><text x="190" y="166" font-size="15" font-weight="900" fill="#dc2626">b</text>
-        <line x1="58" y1="54" x2="238" y2="54" stroke="#0f172a" stroke-width="2.5" stroke-dasharray="6 4"/><text x="244" y="59" font-size="15" font-weight="900" fill="#0f172a">c</text>
-        <line x1="210" y1="24" x2="210" y2="132" stroke="#0f172a" stroke-width="2.5" stroke-dasharray="6 4"/><text x="218" y="132" font-size="15" font-weight="900" fill="#0f172a">d</text>
-        <line x1="88" y1="168" x2="190" y2="74" stroke="#0f172a" stroke-width="2.5" stroke-dasharray="6 4"/><text x="72" y="170" font-size="15" font-weight="900" fill="#0f172a">e</text>
+        <line x1="78" y1="20" x2="118" y2="115" stroke="#0f172a" stroke-width="2.4" stroke-dasharray="6 4"/><text x="63" y="28" font-size="15" font-weight="900" fill="#0f172a">a</text>
+        <line x1="136" y1="64" x2="176" y2="159" stroke="#0f172a" stroke-width="2.4" stroke-dasharray="6 4"/><text x="182" y="164" font-size="15" font-weight="900" fill="#0f172a">b</text>
+        <line x1="58" y1="54" x2="238" y2="54" stroke="#0f172a" stroke-width="2.4" stroke-dasharray="6 4"/><text x="244" y="59" font-size="15" font-weight="900" fill="#0f172a">c</text>
+        <line x1="210" y1="24" x2="210" y2="132" stroke="#0f172a" stroke-width="2.4" stroke-dasharray="6 4"/><text x="218" y="132" font-size="15" font-weight="900" fill="#0f172a">d</text>
+        <line x1="92" y1="172" x2="196" y2="68" stroke="#0f172a" stroke-width="2.4" stroke-dasharray="6 4"/><text x="76" y="174" font-size="15" font-weight="900" fill="#0f172a">e</text>
       </svg></div>`;
     }
-    // q6: 3 條平行斜線 (a, b, c) + 3 條非平行干擾線 (d, e, f)
-    return `<div class="math-stage"><svg viewBox="0 0 320 190" style="width:min(100%, 320px);max-height:185px;">
-      <line x1="196" y1="22" x2="270" y2="118" stroke="#0f172a" stroke-width="2.6" stroke-dasharray="6 4"/><text x="200" y="18" font-size="14" font-weight="900" fill="#0369a1">a</text>
-      <line x1="132" y1="40" x2="226" y2="162" stroke="#0f172a" stroke-width="2.6" stroke-dasharray="6 4"/><text x="122" y="36" font-size="14" font-weight="900" fill="#0369a1">b</text>
-      <line x1="112" y1="108" x2="168" y2="180" stroke="#0f172a" stroke-width="2.6" stroke-dasharray="6 4"/><text x="98" y="114" font-size="14" font-weight="900" fill="#0369a1">c</text>
-      <line x1="72" y1="78" x2="214" y2="62" stroke="#64748b" stroke-width="2.2" stroke-dasharray="6 4"/><text x="58" y="82" font-size="14" font-weight="900" fill="#64748b">d</text>
-      <line x1="106" y1="126" x2="224" y2="18" stroke="#64748b" stroke-width="2.2" stroke-dasharray="6 4"/><text x="230" y="24" font-size="14" font-weight="900" fill="#64748b">e</text>
-      <line x1="126" y1="158" x2="278" y2="92" stroke="#64748b" stroke-width="2.2" stroke-dasharray="6 4"/><text x="284" y="96" font-size="14" font-weight="900" fill="#64748b">f</text>
+    // q6: 6 條完全同色同粗細的黑色虛線：a, b, c 嚴格互相平行（向量比皆為 3:4），d, e, f 不平行
+    return `<div class="math-stage"><svg viewBox="0 0 320 192" style="width:min(100%, 320px);max-height:185px;">
+      <line x1="192" y1="18" x2="267" y2="118" stroke="#0f172a" stroke-width="2.4" stroke-dasharray="6 4"/><text x="196" y="15" font-size="14.5" font-weight="900" fill="#0f172a">a</text>
+      <line x1="132" y1="36" x2="225" y2="160" stroke="#0f172a" stroke-width="2.4" stroke-dasharray="6 4"/><text x="118" y="34" font-size="14.5" font-weight="900" fill="#0f172a">b</text>
+      <line x1="102" y1="100" x2="162" y2="180" stroke="#0f172a" stroke-width="2.4" stroke-dasharray="6 4"/><text x="88" y="106" font-size="14.5" font-weight="900" fill="#0f172a">c</text>
+      <line x1="64" y1="82" x2="214" y2="58" stroke="#0f172a" stroke-width="2.4" stroke-dasharray="6 4"/><text x="50" y="86" font-size="14.5" font-weight="900" fill="#0f172a">d</text>
+      <line x1="104" y1="128" x2="220" y2="16" stroke="#0f172a" stroke-width="2.4" stroke-dasharray="6 4"/><text x="225" y="22" font-size="14.5" font-weight="900" fill="#0f172a">e</text>
+      <line x1="122" y1="162" x2="282" y2="88" stroke="#0f172a" stroke-width="2.4" stroke-dasharray="6 4"/><text x="287" y="93" font-size="14.5" font-weight="900" fill="#0f172a">f</text>
     </svg></div>`;
   }
 
   function renderShapeGallery(v) {
     if (v.variant === "q7") {
       return `<div class="math-stage"><svg viewBox="0 0 480 120" style="width:min(100%, 480px);max-height:130px;">
-        <text x="18" y="92" font-size="16" font-weight="900">A</text>
-        <polygon points="50,30 116,52 98,100 32,78" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="16" y="92" font-size="16" font-weight="900">A</text>
+        <polygon points="48,28 114,50 98,98 32,76" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.5"/>
         <text x="138" y="92" font-size="16" font-weight="900">B</text>
         <polygon points="196,26 232,54 218,98 174,98 160,54" fill="#fef3c7" stroke="#0f172a" stroke-width="2.5"/>
         <text x="256" y="92" font-size="16" font-weight="900">C</text>
@@ -327,25 +327,30 @@
         <polygon points="140,26 205,26 225,74 160,74" fill="#cbd5e1" stroke="#0f172a" stroke-width="2.3"/><text x="182" y="56">B</text>
         <polygon points="255,24 295,24 342,76 268,76" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.3"/><text x="290" y="58">C</text>
         <polygon points="370,22 452,22 434,80 388,80" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.3"/><text x="411" y="56">D</text>
-        <rect x="82" y="106" width="54" height="68" rx="12" fill="#fff" stroke="#0f172a" stroke-width="2.3"/><text x="109" y="146">E</text>
-        <polygon points="200,112 234,96 266,158 232,174" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.3"/><text x="233" y="142">F</text>
-        <rect x="318" y="108" width="66" height="58" fill="#f8fafc" stroke="#0f172a" stroke-width="2.3"/><text x="351" y="143">G</text>
+        <rect x="82" y="106" width="54" height="68" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.3"/><text x="109" y="146">E</text>
+        <polygon points="198,116 230,98 266,162 234,180" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.3"/><text x="232" y="144">F</text>
+        <rect x="320" y="108" width="60" height="60" fill="#f8fafc" stroke="#0f172a" stroke-width="2.3"/><text x="350" y="144">G</text>
       </svg></div>`;
     }
     if (v.variant === "q10") {
-      return `<div class="math-stage"><svg viewBox="0 0 490 120" style="width:min(100%, 490px);max-height:125px;" font-size="15" font-weight="900">
-        <text x="14" y="24">A</text><polygon points="26,96 54,44 102,26 102,72" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.3"/>
-        <text x="134" y="24">B</text><path d="M148 34 L208 34 Q206 72 232 90 L178 90 Z" fill="#fef3c7" stroke="#0f172a" stroke-width="2.3"/>
-        <text x="256" y="24">C</text><rect x="268" y="38" width="84" height="52" fill="#dcfce7" stroke="#0f172a" stroke-width="2.3"/>
-        <text x="378" y="24">D</text><polygon points="402,22 474,46 456,96 384,72" fill="#fce7f3" stroke="#0f172a" stroke-width="2.3"/>
+      // A: 梯形（右上斜邊 +50,-20 與底邊 +80,-32 嚴格平行，斜率皆 -0.4；左右兩邊不平行）
+      // B: 右邊為弧線（非多邊形）
+      // C: 長方形（兩對對邊平行，非梯形）
+      // D: 斜放直角梯形（左邊 -16,+32 與右邊 -28,+56 嚴格平行且一短一長，上下兩邊明顯不平行！）
+      return `<div class="math-stage"><svg viewBox="0 0 495 120" style="width:min(100%, 495px);max-height:125px;" font-size="15" font-weight="900">
+        <text x="10" y="24">A</text><polygon points="22,100 52,48 102,28 102,68" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.3"/>
+        <text x="130" y="24">B</text><path d="M144 32 L206 32 Q204 70 232 92 L176 92 Z" fill="#fef3c7" stroke="#0f172a" stroke-width="2.3"/>
+        <text x="252" y="24">C</text><rect x="266" y="36" width="84" height="54" fill="#dcfce7" stroke="#0f172a" stroke-width="2.3"/>
+        <text x="374" y="24">D</text><polygon points="404,32 474,48 446,104 388,64" fill="#fce7f3" stroke="#0f172a" stroke-width="2.3"/>
       </svg></div>`;
     }
     if (v.variant === "q11") {
-      return `<div class="math-stage"><svg viewBox="0 0 490 125" style="width:min(100%, 490px);max-height:125px;" font-size="15" font-weight="900">
-        <text x="14" y="24">A</text><polygon points="48,36 122,52 100,98 26,82" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.3"/>
-        <text x="146" y="24">B</text><polygon points="164,30 212,32 238,94 164,104" fill="#fef3c7" stroke="#0f172a" stroke-width="2.3"/>
-        <text x="264" y="24">C</text><polyline points="282,38 294,96 344,96 356,34 294,34" fill="none" stroke="#0f172a" stroke-width="2.3"/>
-        <text x="380" y="24">D</text><polygon points="434,38 476,62 434,96 382,78" fill="#dcfce7" stroke="#0f172a" stroke-width="2.3"/>
+      // A: 平行四邊形（兩對平行）；B: 不規則四邊形（零對平行）；C: 未封閉折線；D: 梯形（左上邊 +56,-42 與右下邊 +44,-33 嚴格平行，另兩邊不平行）
+      return `<div class="math-stage"><svg viewBox="0 0 495 125" style="width:min(100%, 495px);max-height:125px;" font-size="15" font-weight="900">
+        <text x="12" y="24">A</text><polygon points="48,36 122,52 100,98 26,82" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.3"/>
+        <text x="144" y="24">B</text><polygon points="164,28 210,32 238,90 164,102" fill="#fef3c7" stroke="#0f172a" stroke-width="2.3"/>
+        <text x="262" y="24">C</text><polyline points="280,40 294,96 344,96 356,34 294,34" fill="none" stroke="#0f172a" stroke-width="2.3"/>
+        <text x="376" y="24">D</text><polygon points="436,36 476,65 432,98 380,78" fill="#dcfce7" stroke="#0f172a" stroke-width="2.3"/>
       </svg></div>`;
     }
     if (v.variant === "q12_chevron") {
@@ -355,13 +360,13 @@
     }
     if (v.variant === "q15_pentagon") {
       return `<div class="math-stage"><svg viewBox="0 0 280 135" style="width:min(100%, 280px);max-height:135px;">
-        <g stroke="#cbd5e1" stroke-width="1">${Array.from({length:10},(_,i)=>`<line x1="${20+i*26}" y1="15" x2="${20+i*26}" y2="120"/>`).join("")}${Array.from({length:5},(_,i)=>`<line x1="20" y1="${15+i*26}" x2="254" y2="${15+i*26}"/>`).join("")}</g>
-        <!-- Outer pentagon split into 2 parallelograms + 3 trapeziums -->
+        <g stroke="#cbd5e1" stroke-width="1">${Array.from({length:10},(_,i)=>`<line x1="${20+i*26}" y1="15" x2="${20+i*26}" y2="119"/>`).join("")}${Array.from({length:5},(_,i)=>`<line x1="20" y1="${15+i*26}" x2="254" y2="${15+i*26}"/>`).join("")}</g>
+        <!-- 與原卷第 15 題完全一致：左上斜平行四邊形 + 左下正方形(亦屬平行四邊形) + 右側 3 個梯形 -->
         <polygon points="72,67 98,41 228,41 202,93 72,93" fill="rgba(56,189,248,0.14)" stroke="#0f172a" stroke-width="2.6"/>
-        <line x1="98" y1="41" x2="98" y2="93" stroke="#0f172a" stroke-width="2.2"/>
         <line x1="72" y1="67" x2="98" y2="67" stroke="#0f172a" stroke-width="2.2"/>
-        <line x1="124" y1="41" x2="124" y2="93" stroke="#0f172a" stroke-width="2.2"/>
+        <line x1="98" y1="67" x2="98" y2="93" stroke="#0f172a" stroke-width="2.2"/>
         <line x1="98" y1="67" x2="124" y2="41" stroke="#0f172a" stroke-width="2.2"/>
+        <line x1="124" y1="41" x2="124" y2="93" stroke="#0f172a" stroke-width="2.2"/>
         <line x1="150" y1="41" x2="176" y2="93" stroke="#0f172a" stroke-width="2.2"/>
       </svg></div>`;
     }
@@ -374,17 +379,19 @@
     }
     if (v.variant === "q22_geoboard") {
       let dots = "";
-      for (let r = 0; r < 5; r++) {
+      for (let r = 0; r < 6; r++) {
         for (let c = 0; c < 9; c++) {
-          dots += `<circle cx="${26 + c * 30}" cy="${24 + r * 26}" r="3.2" fill="#64748b"/>`;
+          dots += `<circle cx="${30 + c * 28}" cy="${20 + r * 26}" r="3" fill="#475569"/>`;
         }
       }
-      return `<div class="math-stage"><svg viewBox="0 0 296 150" style="width:min(100%, 310px);max-height:160px;" font-size="13" font-weight="900">
-        <rect x="6" y="6" width="284" height="138" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+      // A=(2,1)->(86,46), M=(3,1)->(114,46), O=(5,1)->(170,46), B=(6,1)->(198,46), P=(7,1)->(226,46)
+      // D=(2,4)->(86,124), N=(4,4)->(142,124), C=(6,4)->(198,124)
+      return `<div class="math-stage"><svg viewBox="0 0 284 172" style="width:min(100%, 315px);max-height:175px;" font-size="13" font-weight="900">
+        <rect x="6" y="4" width="272" height="164" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
         ${dots}
-        <rect x="86" y="50" width="120" height="78" fill="rgba(56,189,248,0.14)" stroke="#0f172a" stroke-width="2.6"/>
-        <text x="82" y="42">A</text><text x="112" y="42" fill="#dc2626">M</text><text x="172" y="42" fill="#0369a1">O</text><text x="202" y="42">B</text><text x="232" y="42" fill="#64748b">P</text>
-        <text x="82" y="142">D</text><text x="142" y="142" fill="#0369a1">N</text><text x="206" y="142">C</text>
+        <rect x="86" y="46" width="112" height="78" fill="rgba(56,189,248,0.12)" stroke="#0f172a" stroke-width="2.6"/>
+        <text x="74" y="41">A</text><text x="109" y="41">M</text><text x="165" y="41">O</text><text x="202" y="41">B</text><text x="230" y="41">P</text>
+        <text x="73" y="140">D</text><text x="137" y="140">N</text><text x="202" y="140">C</text>
       </svg></div>`;
     }
     return "";
@@ -804,23 +811,23 @@
     return `<div class="math-stage" style="gap:10px;flex-wrap:wrap;">${cardA}${cardB}${cardC}${cardD}</div>`;
   }
 
-  // 方格紙 / 釘板作圖四選一圖件 (Unit 6 Q17-Q21)
+  // 方格紙 / 釘板作圖四選一圖件 (Unit 6 Q17-Q21：嚴格 20x20 正方格距)
   function renderGridConstructChoices(v) {
     const items = (v.choices || []).map(ch => {
       let bg = "";
       if (v.isDots) {
         for (let r = 0; r < 5; r++) {
-          for (let c = 0; c < 7; c++) bg += `<circle cx="${16 + c * 22}" cy="${16 + r * 20}" r="2.2" fill="#94a3b8"/>`;
+          for (let c = 0; c < 8; c++) bg += `<circle cx="${14 + c * 20}" cy="${16 + r * 20}" r="2.2" fill="#64748b"/>`;
         }
       } else {
-        for (let c = 0; c <= 6; c++) bg += `<line x1="${16 + c * 22}" y1="16" x2="${16 + c * 22}" y2="96" stroke="#cbd5e1" stroke-width="1"/>`;
-        for (let r = 0; r <= 4; r++) bg += `<line x1="16" y1="${16 + r * 20}" x2="148" y2="${16 + r * 20}" stroke="#cbd5e1" stroke-width="1"/>`;
+        for (let c = 0; c <= 7; c++) bg += `<line x1="${14 + c * 20}" y1="16" x2="${14 + c * 20}" y2="96" stroke="#cbd5e1" stroke-width="1"/>`;
+        for (let r = 0; r <= 4; r++) bg += `<line x1="14" y1="${16 + r * 20}" x2="154" y2="${16 + r * 20}" stroke="#cbd5e1" stroke-width="1"/>`;
       }
-      const blk = (ch.black || []).map(l => `<line x1="${16 + l[0] * 22}" y1="${16 + l[1] * 20}" x2="${16 + l[2] * 22}" y2="${16 + l[3] * 20}" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>`).join("");
-      const red = (ch.red || []).map(l => `<line x1="${16 + l[0] * 22}" y1="${16 + l[1] * 20}" x2="${16 + l[2] * 22}" y2="${16 + l[3] * 20}" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>`).join("");
+      const blk = (ch.black || []).map(l => `<line x1="${14 + l[0] * 20}" y1="${16 + l[1] * 20}" x2="${14 + l[2] * 20}" y2="${16 + l[3] * 20}" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>`).join("");
+      const red = (ch.red || []).map(l => `<line x1="${14 + l[0] * 20}" y1="${16 + l[1] * 20}" x2="${14 + l[2] * 20}" y2="${16 + l[3] * 20}" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round"/>`).join("");
       return `<div style="background:#fff;border:2px solid #cbd5e1;border-radius:12px;padding:6px 8px;text-align:center;">
         <div style="font-weight:900;font-size:0.9rem;color:#0369a1;margin-bottom:2px;">圖 ${esc(ch.key)}</div>
-        <svg viewBox="0 0 164 112" style="width:146px;height:100px;">${bg}${blk}${red}</svg>
+        <svg viewBox="0 0 168 112" style="width:152px;height:102px;">${bg}${blk}${red}</svg>
       </div>`;
     }).join("");
     return `<div class="math-stage" style="gap:10px;flex-wrap:wrap;">${items}</div>`;
