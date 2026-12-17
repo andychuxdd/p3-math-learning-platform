@@ -390,29 +390,299 @@
     return "";
   }
 
-  // 11. 天平與磅秤 SVG (Unit 7)
+  // 11. 天平與磅秤 SVG（Unit 7：全圖形化金屬砝碼與實物插圖，不直接出文字算式）
+  const WEIGHT_SPECS = {
+    "1kg":  { w: 38, bodyH: 30, neckW: 13, neckH: 3.5, knobW: 21, knobH: 4.5, label: "1 kg", fontSize: 11, bodyFill: "#fef08a", bodyShade: "#fde047", stroke: "#854d0e", textFill: "#422006" },
+    "500g": { w: 31, bodyH: 21, neckW: 11, neckH: 3,   knobW: 17, knobH: 3.5, label: "500g", fontSize: 9.2, bodyFill: "#e2e8f0", bodyShade: "#cbd5e1", stroke: "#334155", textFill: "#0f172a" },
+    "100g": { w: 29, bodyH: 20, neckW: 10, neckH: 3,   knobW: 16, knobH: 3.5, label: "100g", fontSize: 9,   bodyFill: "#e2e8f0", bodyShade: "#cbd5e1", stroke: "#334155", textFill: "#0f172a" },
+    "50g":  { w: 26, bodyH: 18, neckW: 9,  neckH: 2.8, knobW: 15, knobH: 3.2, label: "50 g", fontSize: 8.6, bodyFill: "#e2e8f0", bodyShade: "#cbd5e1", stroke: "#334155", textFill: "#0f172a" },
+    "20g":  { w: 23, bodyH: 16, neckW: 8,  neckH: 2.5, knobW: 13, knobH: 3,   label: "20 g", fontSize: 8.1, bodyFill: "#e2e8f0", bodyShade: "#cbd5e1", stroke: "#334155", textFill: "#0f172a" },
+    "10g":  { w: 21, bodyH: 14, neckW: 7.5,neckH: 2.3, knobW: 12, knobH: 2.7, label: "10 g", fontSize: 7.7, bodyFill: "#e2e8f0", bodyShade: "#cbd5e1", stroke: "#334155", textFill: "#0f172a" },
+    "2g":   { w: 19, bodyH: 12, neckW: 7,  neckH: 2,   knobW: 11, knobH: 2.5, label: "2 g",  fontSize: 7.5, bodyFill: "#e2e8f0", bodyShade: "#cbd5e1", stroke: "#334155", textFill: "#0f172a" }
+  };
+
+  function getWeightTotalH(denom) {
+    const sp = WEIGHT_SPECS[denom] || WEIGHT_SPECS["100g"];
+    return sp.bodyH + sp.neckH + sp.knobH;
+  }
+
+  function drawCalibrationWeight(cx, bottomY, denom) {
+    const sp = WEIGHT_SPECS[denom] || WEIGHT_SPECS["100g"];
+    const bodyTop = bottomY - sp.bodyH;
+    const neckTop = bodyTop - sp.neckH;
+    const knobTop = neckTop - sp.knobH;
+    const xLeft = cx - sp.w / 2;
+    return `<g aria-label="砝碼">
+      <rect x="${cx - sp.knobW / 2}" y="${knobTop}" width="${sp.knobW}" height="${sp.knobH}" rx="1.6" fill="${sp.bodyShade}" stroke="${sp.stroke}" stroke-width="1.5"/>
+      <rect x="${cx - sp.neckW / 2}" y="${neckTop}" width="${sp.neckW}" height="${sp.neckH + 1}" fill="${sp.bodyShade}" stroke="${sp.stroke}" stroke-width="1.4"/>
+      <rect x="${xLeft}" y="${bodyTop}" width="${sp.w}" height="${sp.bodyH}" rx="2.6" fill="${sp.bodyFill}" stroke="${sp.stroke}" stroke-width="1.7"/>
+      <rect x="${xLeft + sp.w * 0.68}" y="${bodyTop + 1.2}" width="${sp.w * 0.26}" height="${sp.bodyH - 2.4}" rx="1.2" fill="${sp.bodyShade}" opacity="0.7"/>
+      <text x="${cx}" y="${bodyTop + sp.bodyH * 0.68}" text-anchor="middle" font-size="${sp.fontSize}" font-weight="900" fill="${sp.textFill}">${esc(sp.label)}</text>
+    </g>`;
+  }
+
+  function drawSoccerBall(cx, cy, r) {
+    const p1 = `${cx},${cy - r * 0.42} ${cx + r * 0.4},${cy - r * 0.12} ${cx + r * 0.25},${cy + r * 0.34} ${cx - r * 0.25},${cy + r * 0.34} ${cx - r * 0.4},${cy - r * 0.12}`;
+    return `<g aria-label="足球">
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+      <polygon points="${p1}" fill="#1e293b"/>
+      <line x1="${cx}" y1="${cy - r * 0.42}" x2="${cx}" y2="${cy - r}" stroke="#1e293b" stroke-width="1.6"/>
+      <line x1="${cx + r * 0.4}" y1="${cy - r * 0.12}" x2="${cx + r * 0.94}" y2="${cy - r * 0.3}" stroke="#1e293b" stroke-width="1.6"/>
+      <line x1="${cx - r * 0.4}" y1="${cy - r * 0.12}" x2="${cx - r * 0.94}" y2="${cy - r * 0.3}" stroke="#1e293b" stroke-width="1.6"/>
+      <line x1="${cx + r * 0.25}" y1="${cy + r * 0.34}" x2="${cx + r * 0.64}" y2="${cy + r * 0.76}" stroke="#1e293b" stroke-width="1.6"/>
+      <line x1="${cx - r * 0.25}" y1="${cy + r * 0.34}" x2="${cx - r * 0.64}" y2="${cy + r * 0.76}" stroke="#1e293b" stroke-width="1.6"/>
+      <path d="M${cx - r * 0.35} ${cy - r * 0.92} Q${cx} ${cy - r * 0.75} ${cx + r * 0.35} ${cy - r * 0.92}" fill="#1e293b"/>
+      <path d="M${cx + r * 0.85} ${cy - r * 0.5} Q${cx + r * 0.78} ${cy - r * 0.12} ${cx + r * 0.95} ${cy + r * 0.2}" fill="#1e293b"/>
+      <path d="M${cx - r * 0.85} ${cy - r * 0.5} Q${cx - r * 0.78} ${cy - r * 0.12} ${cx - r * 0.95} ${cy + r * 0.2}" fill="#1e293b"/>
+    </g>`;
+  }
+
+  function drawGingerbreadCookie(cx, bottomY) {
+    const headY = bottomY - 22;
+    return `<g aria-label="曲奇">
+      <circle cx="${cx}" cy="${headY}" r="5.5" fill="#d97706" stroke="#78350f" stroke-width="1.4"/>
+      <path d="M${cx - 8} ${bottomY - 14} L${cx + 8} ${bottomY - 14} M${cx} ${bottomY - 16} L${cx} ${bottomY - 7} M${cx} ${bottomY - 7} L${cx - 5.5} ${bottomY - 1} M${cx} ${bottomY - 7} L${cx + 5.5} ${bottomY - 1}" stroke="#d97706" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M${cx - 8} ${bottomY - 14} L${cx + 8} ${bottomY - 14} M${cx} ${bottomY - 16} L${cx} ${bottomY - 7} M${cx} ${bottomY - 7} L${cx - 5.5} ${bottomY - 1} M${cx} ${bottomY - 7} L${cx + 5.5} ${bottomY - 1}" stroke="#78350f" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+      <circle cx="${cx - 1.8}" cy="${headY - 0.8}" r="0.9" fill="#451a03"/>
+      <circle cx="${cx + 1.8}" cy="${headY - 0.8}" r="0.9" fill="#451a03"/>
+      <circle cx="${cx}" cy="${bottomY - 13}" r="1" fill="#fef3c7"/>
+      <circle cx="${cx}" cy="${bottomY - 9.5}" r="1" fill="#fef3c7"/>
+    </g>`;
+  }
+
+  function getPanGroupWidth(g) {
+    if (g.weight) return (WEIGHT_SPECS[g.weight] || WEIGHT_SPECS["100g"]).w;
+    if (g.stack) {
+      return Math.max.apply(null, g.stack.map(w => (WEIGHT_SPECS[w] || WEIGHT_SPECS["100g"]).w));
+    }
+    if (g.cookieCluster4) return 56;
+    switch (g.item) {
+      case "toothbrush": return 68;
+      case "mug": return 38;
+      case "alarm_clock": return 40;
+      case "watch": return 64;
+      case "tea_tin": return 34;
+      case "letter_sphere": return 36;
+      case "letter_cube": return 34;
+      case "letter_cylinder": return 34;
+      case "mouse": return 34;
+      case "ball": return 24;
+      case "tablet": return 46;
+      case "prism": return 24;
+      case "pumpkin": return 48;
+      case "fish": return 58;
+      case "football": return 38;
+      default: return 34;
+    }
+  }
+
+  function drawSinglePanObject(kind, cx, bottomY, label) {
+    switch (kind) {
+      case "toothbrush":
+        return `<g aria-label="牙刷">
+          <rect x="${cx - 32}" y="${bottomY - 13}" width="18" height="7" rx="1.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+          <line x1="${cx - 28}" y1="${bottomY - 13}" x2="${cx - 28}" y2="${bottomY - 6}" stroke="#0284c7" stroke-width="1"/>
+          <line x1="${cx - 23}" y1="${bottomY - 13}" x2="${cx - 23}" y2="${bottomY - 6}" stroke="#0284c7" stroke-width="1"/>
+          <line x1="${cx - 18}" y1="${bottomY - 13}" x2="${cx - 18}" y2="${bottomY - 6}" stroke="#0284c7" stroke-width="1"/>
+          <rect x="${cx - 33}" y="${bottomY - 6}" width="66" height="5" rx="2.5" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/>
+        </g>`;
+      case "mug":
+        return `<g aria-label="杯">
+          <path d="M${cx + 12} ${bottomY - 27} Q${cx + 22} ${bottomY - 27} ${cx + 22} ${bottomY - 17} Q${cx + 22} ${bottomY - 7} ${cx + 12} ${bottomY - 7}" fill="none" stroke="#475569" stroke-width="3.2"/>
+          <rect x="${cx - 15}" y="${bottomY - 34}" width="28" height="33" rx="3" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+          <ellipse cx="${cx - 1}" cy="${bottomY - 34}" rx="14" ry="3.5" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
+        </g>`;
+      case "alarm_clock":
+        return `<g aria-label="鬧鐘">
+          <line x1="${cx - 11}" y1="${bottomY - 5}" x2="${cx - 15}" y2="${bottomY}" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="${cx + 11}" y1="${bottomY - 5}" x2="${cx + 15}" y2="${bottomY}" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M${cx - 19} ${bottomY - 34} A7 7 0 0 1 ${cx - 8} ${bottomY - 40}" fill="#fbbf24" stroke="#78350f" stroke-width="1.8"/>
+          <path d="M${cx + 8} ${bottomY - 40} A7 7 0 0 1 ${cx + 19} ${bottomY - 34}" fill="#fbbf24" stroke="#78350f" stroke-width="1.8"/>
+          <circle cx="${cx}" cy="${bottomY - 21}" r="18" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+          <circle cx="${cx}" cy="${bottomY - 21}" r="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="${cx}" y1="${bottomY - 21}" x2="${cx}" y2="${bottomY - 30}" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+          <line x1="${cx}" y1="${bottomY - 21}" x2="${cx + 7}" y2="${bottomY - 21}" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+        </g>`;
+      case "watch":
+        return `<g aria-label="手錶">
+          <rect x="${cx - 30}" y="${bottomY - 9}" width="60" height="6" rx="2.5" fill="#92400e" stroke="#451a03" stroke-width="1.5"/>
+          <circle cx="${cx}" cy="${bottomY - 6}" r="7.5" fill="#fef9c3" stroke="#78350f" stroke-width="1.8"/>
+          <line x1="${cx}" y1="${bottomY - 6}" x2="${cx}" y2="${bottomY - 10}" stroke="#0f172a" stroke-width="1.4"/>
+          <line x1="${cx}" y1="${bottomY - 6}" x2="${cx + 3.5}" y2="${bottomY - 6}" stroke="#0f172a" stroke-width="1.4"/>
+        </g>`;
+      case "tea_tin":
+        return `<g aria-label="茶葉罐">
+          <rect x="${cx - 16}" y="${bottomY - 40}" width="32" height="39" rx="3" fill="#bbf7d0" stroke="#166534" stroke-width="1.8"/>
+          <rect x="${cx - 17}" y="${bottomY - 44}" width="34" height="6" rx="2" fill="#86efac" stroke="#166534" stroke-width="1.8"/>
+          <circle cx="${cx}" cy="${bottomY - 20}" r="11" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+          <text x="${cx}" y="${bottomY - 15.5}" text-anchor="middle" font-size="13" font-weight="900" fill="#14532d">茶</text>
+        </g>`;
+      case "letter_sphere":
+        return `<g aria-label="物件${esc(label)}">
+          <circle cx="${cx}" cy="${bottomY - 17}" r="16.5" fill="#bae6fd" stroke="#0369a1" stroke-width="2"/>
+          <text x="${cx}" y="${bottomY - 12}" text-anchor="middle" font-size="15" font-weight="900" fill="#0f172a">${esc(label || "A")}</text>
+        </g>`;
+      case "letter_cube":
+        return `<g aria-label="物件${esc(label)}">
+          <polygon points="${cx - 14},${bottomY - 26} ${cx - 6},${bottomY - 33} ${cx + 16},${bottomY - 33} ${cx + 8},${bottomY - 26}" fill="#fde68a" stroke="#92400e" stroke-width="1.7"/>
+          <polygon points="${cx + 8},${bottomY - 26} ${cx + 16},${bottomY - 33} ${cx + 16},${bottomY - 7} ${cx + 8},${bottomY - 1}" fill="#f59e0b" stroke="#92400e" stroke-width="1.7"/>
+          <rect x="${cx - 14}" y="${bottomY - 26}" width="22" height="25" fill="#fef3c7" stroke="#92400e" stroke-width="1.8"/>
+          <text x="${cx - 3}" y="${bottomY - 8.5}" text-anchor="middle" font-size="14.5" font-weight="900" fill="#0f172a">${esc(label || "B")}</text>
+        </g>`;
+      case "letter_cylinder":
+        return `<g aria-label="物件${esc(label)}">
+          <rect x="${cx - 14}" y="${bottomY - 27}" width="28" height="24" rx="2" fill="#e9d5ff" stroke="#6b21a8" stroke-width="1.8"/>
+          <ellipse cx="${cx}" cy="${bottomY - 27}" rx="14" ry="4" fill="#f3e8ff" stroke="#6b21a8" stroke-width="1.7"/>
+          <text x="${cx}" y="${bottomY - 9}" text-anchor="middle" font-size="14.5" font-weight="900" fill="#0f172a">${esc(label || "C")}</text>
+        </g>`;
+      case "mouse":
+        return `<g aria-label="滑鼠">
+          <path d="M${cx - 15} ${bottomY - 2} Q${cx - 15} ${bottomY - 21} ${cx + 1} ${bottomY - 21} Q${cx + 15} ${bottomY - 21} ${cx + 15} ${bottomY - 2} Z" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
+          <line x1="${cx - 2}" y1="${bottomY - 21}" x2="${cx - 2}" y2="${bottomY - 9}" stroke="#334155" stroke-width="1.4"/>
+          <line x1="${cx - 14}" y1="${bottomY - 9}" x2="${cx + 3}" y2="${bottomY - 9}" stroke="#334155" stroke-width="1.3"/>
+        </g>`;
+      case "ball":
+        return `<g aria-label="圓球">
+          <circle cx="${cx}" cy="${bottomY - 12}" r="11.5" fill="#cbd5e1" stroke="#334155" stroke-width="1.8"/>
+          <circle cx="${cx - 3.5}" cy="${bottomY - 15.5}" r="3.2" fill="#f8fafc"/>
+        </g>`;
+      case "tablet":
+        return `<g aria-label="平板電腦">
+          <rect x="${cx - 22}" y="${bottomY - 30}" width="44" height="29" rx="3.5" fill="#334155" stroke="#0f172a" stroke-width="1.8"/>
+          <rect x="${cx - 18}" y="${bottomY - 27}" width="35" height="23" rx="1.5" fill="#e0f2fe"/>
+          <path d="M${cx - 16} ${bottomY - 22} Q${cx - 4} ${bottomY - 24} ${cx} ${bottomY - 15} T${cx + 15} ${bottomY - 8}" fill="none" stroke="#0284c7" stroke-width="1.8"/>
+          <circle cx="${cx + 19.5}" cy="${bottomY - 15.5}" r="1.3" fill="#e2e8f0"/>
+        </g>`;
+      case "prism":
+        return `<g aria-label="角柱">
+          <polygon points="${cx - 10},${bottomY - 23} ${cx - 4},${bottomY - 29} ${cx + 11},${bottomY - 29} ${cx + 5},${bottomY - 23}" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+          <polygon points="${cx + 5},${bottomY - 23} ${cx + 11},${bottomY - 29} ${cx + 11},${bottomY - 6} ${cx + 5},${bottomY - 1}" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+          <rect x="${cx - 10}" y="${bottomY - 23}" width="15" height="22" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
+        </g>`;
+      case "pumpkin":
+        return `<g aria-label="南瓜">
+          <path d="M${cx - 2} ${bottomY - 33} Q${cx} ${bottomY - 41} ${cx + 5} ${bottomY - 39}" fill="none" stroke="#15803d" stroke-width="3.2" stroke-linecap="round"/>
+          <ellipse cx="${cx - 12}" cy="${bottomY - 16}" rx="11" ry="15" fill="#fb923c" stroke="#9a3412" stroke-width="1.7"/>
+          <ellipse cx="${cx + 12}" cy="${bottomY - 16}" rx="11" ry="15" fill="#fb923c" stroke="#9a3412" stroke-width="1.7"/>
+          <ellipse cx="${cx}" cy="${bottomY - 16}" rx="12" ry="16" fill="#fdba74" stroke="#9a3412" stroke-width="1.7"/>
+        </g>`;
+      case "fish":
+        return `<g aria-label="魚">
+          <polygon points="${cx + 16},${bottomY - 15} ${cx + 28},${bottomY - 25} ${cx + 26},${bottomY - 15} ${cx + 28},${bottomY - 5}" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.6"/>
+          <path d="M${cx - 27} ${bottomY - 15} Q${cx - 10} ${bottomY - 30} ${cx + 17} ${bottomY - 15} Q${cx - 10} ${bottomY} ${cx - 27} ${bottomY - 15} Z" fill="#bae6fd" stroke="#0369a1" stroke-width="1.8"/>
+          <circle cx="${cx - 17}" cy="${bottomY - 17}" r="2.2" fill="#0f172a"/>
+          <path d="M${cx - 9} ${bottomY - 21} Q${cx - 6} ${bottomY - 15} ${cx - 9} ${bottomY - 9}" fill="none" stroke="#0369a1" stroke-width="1.5"/>
+          <path d="M${cx - 1} ${bottomY - 18} Q${cx + 3} ${bottomY - 15} ${cx - 1} ${bottomY - 12}" fill="none" stroke="#0369a1" stroke-width="1.3"/>
+          <path d="M${cx + 6} ${bottomY - 18} Q${cx + 10} ${bottomY - 15} ${cx + 6} ${bottomY - 12}" fill="none" stroke="#0369a1" stroke-width="1.3"/>
+        </g>`;
+      case "football":
+        return drawSoccerBall(cx, bottomY - 19, 18.5);
+      default:
+        return "";
+    }
+  }
+
+  function renderPanGroupsSvg(groups, panCx, surfaceY, fallbackText) {
+    if (!Array.isArray(groups) || groups.length === 0) {
+      if (!fallbackText) return "";
+      return `<text x="${panCx}" y="${surfaceY - 8}" text-anchor="middle" font-size="13" font-weight="900" fill="#0f172a">${esc(fallbackText)}</text>`;
+    }
+    const gap = 5;
+    const widths = groups.map(getPanGroupWidth);
+    const totalW = widths.reduce((a, b) => a + b, 0) + gap * (groups.length - 1);
+    let curX = panCx - totalW / 2;
+    let out = "";
+
+    groups.forEach((g, idx) => {
+      const w = widths[idx];
+      const cx = curX + w / 2;
+      curX += w + gap;
+
+      if (g.weight) {
+        out += drawCalibrationWeight(cx, surfaceY, g.weight);
+      } else if (g.stack) {
+        let curY = surfaceY;
+        g.stack.forEach(denom => {
+          out += drawCalibrationWeight(cx, curY, denom);
+          curY -= getWeightTotalH(denom);
+        });
+      } else if (g.cookieCluster4) {
+        // 3 塊曲奇排前排 + 1 塊曲奇疊在中間上方（與原卷 Q4 插圖完全一致，清晰易數）
+        out += drawGingerbreadCookie(cx, surfaceY - 26);
+        out += drawGingerbreadCookie(cx - 18, surfaceY);
+        out += drawGingerbreadCookie(cx, surfaceY);
+        out += drawGingerbreadCookie(cx + 18, surfaceY);
+      } else if (g.item) {
+        out += drawSinglePanObject(g.item, cx, surfaceY, g.label);
+      }
+    });
+    return out;
+  }
+
   function buildBalanceScaleSvg(v, maxW) {
     // tilt: -1 (left heavier / lower), 0 (balanced), 1 (right heavier / lower)
     const tilt = Number(v.tilt || 0);
-    const ly = tilt < 0 ? 118 : (tilt > 0 ? 84 : 100);
-    const ry = tilt > 0 ? 118 : (tilt < 0 ? 84 : 100);
-    const wStyle = maxW ? `width:min(100%, ${maxW}px);max-height:${Math.round(maxW * 0.52)}px;` : `width:min(100%, 350px);max-height:175px;`;
-    return `<svg viewBox="0 0 360 175" style="${wStyle}" role="img" aria-label="天平圖">
-      <rect x="135" y="150" width="90" height="14" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="2.2"/>
-      <rect x="174" y="68" width="12" height="82" fill="#94a3b8" stroke="#334155" stroke-width="2.2"/>
-      <line x1="76" y1="${ly - 22}" x2="284" y2="${ry - 22}" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
-      <circle cx="180" cy="78" r="8" fill="#f59e0b" stroke="#78350f" stroke-width="2.5"/>
-      <!-- Left Pan -->
-      <line x1="76" y1="${ly - 22}" x2="48" y2="${ly + 16}" stroke="#64748b" stroke-width="2"/>
-      <line x1="76" y1="${ly - 22}" x2="104" y2="${ly + 16}" stroke="#64748b" stroke-width="2"/>
-      <path d="M32 ${ly + 16} Q76 ${ly + 32} 120 ${ly + 16} Z" fill="#fef3c7" stroke="#92400e" stroke-width="2.2"/>
-      <text x="76" y="${ly + 8}" text-anchor="middle" font-size="13" font-weight="900" fill="#0f172a">${esc(v.leftText)}</text>
-      <!-- Right Pan -->
-      <line x1="284" y1="${ry - 22}" x2="256" y2="${ry + 16}" stroke="#64748b" stroke-width="2"/>
-      <line x1="284" y1="${ry - 22}" x2="312" y2="${ry + 16}" stroke="#64748b" stroke-width="2"/>
-      <path d="M240 ${ry + 16} Q284 ${ry + 32} 328 ${ry + 16} Z" fill="#fef3c7" stroke="#92400e" stroke-width="2.2"/>
-      <text x="284" y="${ry + 8}" text-anchor="middle" font-size="13" font-weight="900" fill="#0f172a">${esc(v.rightText)}</text>
-    </svg>`;
+    const hanging = v.hanging !== undefined ? Boolean(v.hanging) : (tilt !== 0);
+    const wStyle = maxW
+      ? `width:min(100%, ${maxW}px);max-height:${Math.round(maxW * 0.58)}px;`
+      : `width:min(100%, 375px);max-height:215px;`;
+
+    const lx = 84, rx = 296, midX = 190;
+    let svgBody = "";
+
+    if (!hanging) {
+      // 平底托盤式天平（與原卷 Q3、Q4、Q8、Q9b 一致，上方完全無吊線遮擋砝碼與曲奇）
+      const lPanY = tilt < 0 ? 150 : (tilt > 0 ? 116 : 134);
+      const rPanY = tilt > 0 ? 150 : (tilt < 0 ? 116 : 134);
+      const lBeamY = lPanY + 18;
+      const rBeamY = rPanY + 18;
+      const pivotY = (lBeamY + rBeamY) / 2;
+
+      svgBody += `
+        <rect x="142" y="190" width="96" height="13" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="2.2"/>
+        <rect x="183" y="${pivotY}" width="14" height="${190 - pivotY}" fill="#94a3b8" stroke="#334155" stroke-width="2.2"/>
+        <polygon points="${midX},${pivotY - 14} ${midX - 5},${pivotY + 2} ${midX + 5},${pivotY + 2}" fill="#f59e0b" stroke="#78350f" stroke-width="1.6"/>
+        <line x1="${lx}" y1="${lBeamY}" x2="${rx}" y2="${rBeamY}" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="${midX}" cy="${pivotY}" r="6.5" fill="#f59e0b" stroke="#78350f" stroke-width="2.2"/>
+        <!-- Left Flat Pan -->
+        <rect x="${lx - 4}" y="${lPanY + 4}" width="8" height="14" fill="#64748b" stroke="#334155" stroke-width="1.6"/>
+        <rect x="${lx - 63}" y="${lPanY}" width="126" height="6" rx="2.5" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+        ${renderPanGroupsSvg(v.leftItems, lx, lPanY, v.leftText)}
+        <!-- Right Flat Pan -->
+        <rect x="${rx - 4}" y="${rPanY + 4}" width="8" height="14" fill="#64748b" stroke="#334155" stroke-width="1.6"/>
+        <rect x="${rx - 63}" y="${rPanY}" width="126" height="6" rx="2.5" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+        ${renderPanGroupsSvg(v.rightItems, rx, rPanY, v.rightText)}
+      `;
+    } else {
+      // 吊盤式天平（與原卷 Q1、Q2、Q7、Q16、Q17D 一致，高吊臂完全避開 2x2 砝碼）
+      const lApexY = tilt < 0 ? 58 : (tilt > 0 ? 22 : 40);
+      const rApexY = tilt > 0 ? 58 : (tilt < 0 ? 22 : 40);
+      const pivotY = (lApexY + rApexY) / 2;
+      const hangLen = 92;
+      const lPanY = lApexY + hangLen;
+      const rPanY = rApexY + hangLen;
+
+      svgBody += `
+        <rect x="142" y="192" width="96" height="13" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="2.2"/>
+        <rect x="183" y="${pivotY - 6}" width="14" height="${198 - pivotY}" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="2.2"/>
+        <line x1="${lx}" y1="${lApexY}" x2="${rx}" y2="${rApexY}" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="${midX}" cy="${pivotY}" r="7" fill="#f59e0b" stroke="#78350f" stroke-width="2.2"/>
+        <circle cx="${lx}" cy="${lApexY}" r="4" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
+        <circle cx="${rx}" cy="${rApexY}" r="4" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
+        <!-- Left Hanging Pan -->
+        <line x1="${lx}" y1="${lApexY + 3}" x2="${lx - 56}" y2="${lPanY}" stroke="#64748b" stroke-width="1.8"/>
+        <line x1="${lx}" y1="${lApexY + 3}" x2="${lx + 56}" y2="${lPanY}" stroke="#64748b" stroke-width="1.8"/>
+        ${renderPanGroupsSvg(v.leftItems, lx, lPanY, v.leftText)}
+        <path d="M${lx - 60} ${lPanY} Q${lx} ${lPanY + 15} ${lx + 60} ${lPanY} Z" fill="#fef3c7" stroke="#92400e" stroke-width="2.1"/>
+        <!-- Right Hanging Pan -->
+        <line x1="${rx}" y1="${rApexY + 3}" x2="${rx - 56}" y2="${rPanY}" stroke="#64748b" stroke-width="1.8"/>
+        <line x1="${rx}" y1="${rApexY + 3}" x2="${rx + 56}" y2="${rPanY}" stroke="#64748b" stroke-width="1.8"/>
+        ${renderPanGroupsSvg(v.rightItems, rx, rPanY, v.rightText)}
+        <path d="M${rx - 60} ${rPanY} Q${rx} ${rPanY + 15} ${rx + 60} ${rPanY} Z" fill="#fef3c7" stroke="#92400e" stroke-width="2.1"/>
+      `;
+    }
+
+    return `<svg viewBox="0 0 380 212" style="${wStyle}" role="img" aria-label="天平圖">${svgBody}</svg>`;
   }
 
   function renderBalanceScale(v) {
@@ -421,8 +691,8 @@
 
   function renderDualBalance(v) {
     return `<div class="math-stage" style="gap:10px;flex-wrap:wrap;">
-      <div style="text-align:center;">${buildBalanceScaleSvg(v.first, 250)}</div>
-      <div style="text-align:center;">${buildBalanceScaleSvg(v.second, 250)}</div>
+      <div style="text-align:center;">${buildBalanceScaleSvg(v.first, 265)}</div>
+      <div style="text-align:center;">${buildBalanceScaleSvg(v.second, 265)}</div>
     </div>`;
   }
 
@@ -430,29 +700,37 @@
     const cards = (v.scales || []).map((sc, idx) => `
       <div style="background:#fff;border:2px solid #cbd5e1;border-radius:12px;padding:6px 8px;text-align:center;">
         <div style="font-weight:900;font-size:0.84rem;color:#0369a1;margin-bottom:2px;">${esc(sc.caption || ("天平 (" + (idx + 1) + ")"))}</div>
-        ${buildBalanceScaleSvg(sc, 210)}
+        ${buildBalanceScaleSvg(sc, 225)}
       </div>`).join("");
     return `<div class="math-stage" style="gap:10px;flex-wrap:wrap;">${cards}</div>`;
   }
 
   function buildDialScaleSvg(cfg) {
-    // maxVal (e.g. 400, 800, 1000, 1500, 4, 3, 8, 6), unit ('g' or 'kg'), pointerVal
-    const cx = 100, cy = 128, r = 56;
+    // maxVal (e.g. 400, 800, 1000, 1500, 4, 3, 8, 6), unit ('g' or 'kg'), pointerVal, optional trayItems
+    const hasTrayGraphics = Array.isArray(cfg.trayItems) && cfg.trayItems.length > 0;
+    const trayY = hasTrayGraphics ? 52 : 42;
+    const cy = trayY + 86;
+    const vbH = cy + 77;
+    const cx = 100, r = 56;
     const maxV = Number(cfg.maxVal || 1000);
     const ptrV = Number(cfg.pointerVal || 0);
     const majorCount = Number(cfg.majorCount || 4);
     const subPerMajor = Number(cfg.subPerMajor || 10);
     const totalTicks = majorCount * subPerMajor;
     const numFontSize = majorCount >= 8 ? 8.8 : 10.5;
-    const maxW = cfg.compact ? 165 : 195;
+    const maxW = cfg.compact ? 172 : 195;
 
-    let s = `<svg viewBox="0 0 200 205" style="width:min(100%, ${maxW}px);max-height:${maxW}px;" role="img" aria-label="磅秤圖">`;
-    // 托盤與物件
-    s += `<rect x="40" y="42" width="120" height="9" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="2"/>`;
-    s += `<rect x="92" y="51" width="16" height="14" fill="#64748b"/>`;
-    s += `<text x="100" y="34" text-anchor="middle" font-size="14" font-weight="900" fill="#0f172a">${esc(cfg.itemLabel || "")}</text>`;
+    let s = `<svg viewBox="0 0 200 ${vbH}" style="width:min(100%, ${maxW}px);max-height:${maxW + 12}px;" role="img" aria-label="磅秤圖">`;
+    // 托盤與物件（支援純圖示足球與堆疊砝碼）
+    if (hasTrayGraphics) {
+      s += renderPanGroupsSvg(cfg.trayItems, 100, trayY, "");
+    } else if (cfg.itemLabel) {
+      s += `<text x="100" y="${trayY - 8}" text-anchor="middle" font-size="14" font-weight="900" fill="#0f172a">${esc(cfg.itemLabel)}</text>`;
+    }
+    s += `<rect x="40" y="${trayY}" width="120" height="8" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="2"/>`;
+    s += `<rect x="92" y="${trayY + 8}" width="16" height="14" fill="#64748b"/>`;
     // 磅秤機身
-    s += `<polygon points="56,65 144,65 162,194 38,194" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/>`;
+    s += `<polygon points="56,${trayY + 22} 144,${trayY + 22} 162,${vbH - 10} 38,${vbH - 10}" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/>`;
     s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#ffffff" stroke="#1e293b" stroke-width="2.8"/>`;
     for (let i = 0; i < totalTicks; i++) {
       const a = (i / totalTicks * 360 - 90) * Math.PI / 180;
@@ -492,25 +770,36 @@
   }
 
   function renderQ17FootballScales() {
-    const cardStyle = "background:#fff;border:2px solid #cbd5e1;border-radius:12px;padding:8px 10px;text-align:center;min-width:170px;";
+    const cardStyle = "background:#fff;border:2px solid #cbd5e1;border-radius:12px;padding:8px 10px;text-align:center;min-width:178px;";
+    const digitalSvgA = `<svg viewBox="0 0 180 155" style="width:165px;max-height:150px;" role="img" aria-label="電子磅圖A">
+      ${drawSoccerBall(68, 43, 19)}
+      ${drawSoccerBall(112, 43, 19)}
+      <rect x="26" y="63" width="128" height="10" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+      <rect x="20" y="73" width="140" height="66" rx="10" fill="#cbd5e1" stroke="#334155" stroke-width="2.3"/>
+      <rect x="46" y="90" width="82" height="32" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
+      <text x="87" y="112" text-anchor="middle" font-family="monospace" font-size="17" font-weight="900" fill="#34d399">840 g</text>
+      <circle cx="141" cy="106" r="5" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+    </svg>`;
     const cardA = `<div style="${cardStyle}">
-      <div style="font-weight:900;color:#0369a1;margin-bottom:6px;">圖 A</div>
-      <div style="font-weight:900;font-size:0.95rem;margin-bottom:8px;">⚽ ⚽（2 個足球）</div>
-      <div style="padding:12px 16px;background:#1e293b;color:#34d399;font-family:monospace;font-size:1.35rem;font-weight:900;border-radius:10px;">840 g</div>
-      <div style="font-size:0.78rem;color:#64748b;margin-top:6px;">電子磅讀數</div>
+      <div style="font-weight:900;color:#0369a1;margin-bottom:4px;">圖 A</div>
+      ${digitalSvgA}
     </div>`;
     const cardB = `<div style="${cardStyle}">
       <div style="font-weight:900;color:#0369a1;margin-bottom:2px;">圖 B</div>
-      ${buildDialScaleSvg({ maxVal: 1000, unit: "g", majorCount: 10, subPerMajor: 5, pointerVal: 420, itemLabel: "⚽（1 個足球）", compact: true })}
+      ${buildDialScaleSvg({ maxVal: 1000, unit: "g", majorCount: 10, subPerMajor: 5, pointerVal: 420, trayItems: [{ item: "football" }], compact: true })}
     </div>`;
     const cardC = `<div style="${cardStyle}">
       <div style="font-weight:900;color:#0369a1;margin-bottom:2px;">圖 C</div>
-      ${buildDialScaleSvg({ maxVal: 1500, unit: "g", majorCount: 5, subPerMajor: 6, pointerVal: 450, itemLabel: "⚽ + 10g + 20g", compact: true })}
+      ${buildDialScaleSvg({ maxVal: 1500, unit: "g", majorCount: 5, subPerMajor: 6, pointerVal: 450, trayItems: [{ item: "football" }, { stack: ["20g", "10g"] }], compact: true })}
     </div>`;
     const cardD = `<div style="${cardStyle}">
-      <div style="font-weight:900;color:#0369a1;margin-bottom:6px;">圖 D</div>
-      ${buildBalanceScaleSvg({ tilt: 1, leftText: "⚽ 1個足球", rightText: "100g×4" }, 215)}
-      <div style="font-size:0.78rem;color:#64748b;margin-top:4px;">右盤（4個100g砝碼）較低</div>
+      <div style="font-weight:900;color:#0369a1;margin-bottom:4px;">圖 D</div>
+      ${buildBalanceScaleSvg({
+        tilt: 1,
+        hanging: true,
+        leftItems: [{ item: "football" }],
+        rightItems: [{ stack: ["100g", "100g"] }, { stack: ["100g", "100g"] }]
+      }, 228)}
     </div>`;
     return `<div class="math-stage" style="gap:10px;flex-wrap:wrap;">${cardA}${cardB}${cardC}${cardD}</div>`;
   }

@@ -13,9 +13,9 @@
   const Q8_TRIPLE_BALANCE = {
     type: "triple_balance",
     scales: [
-      { caption: "天平 (1)", tilt: 0, leftText: "🖱️ 1個滑鼠", rightText: "⚪⚪ 2個球" },
-      { caption: "天平 (2)", tilt: 0, leftText: "📱 1部平板", rightText: "🔺🔺 2個角柱" },
-      { caption: "天平 (3)", tilt: 0, leftText: "⚪⚪ 2個球", rightText: "🔺 1個角柱" }
+      { caption: "天平 (1)", tilt: 0, hanging: false, leftItems: [{ item: "mouse" }], rightItems: [{ item: "ball" }, { item: "ball" }] },
+      { caption: "天平 (2)", tilt: 0, hanging: false, leftItems: [{ item: "tablet" }], rightItems: [{ item: "prism" }, { item: "prism" }] },
+      { caption: "天平 (3)", tilt: 0, hanging: false, leftItems: [{ item: "ball" }, { item: "ball" }], rightItems: [{ item: "prism" }] }
     ]
   };
 
@@ -52,7 +52,7 @@
       {
         id: "u7_q1", qNum: "1", type: "pill_choice", marks: 1,
         prompt: "觀察下圖的天平，選出正確的字詞：",
-        visual: { type: "balance_scale", tilt: 1, leftText: "🪥 一枝牙刷", rightText: "☕ 一個杯" },
+        visual: { type: "balance_scale", tilt: 1, hanging: true, leftItems: [{ item: "toothbrush" }], rightItems: [{ item: "mug" }] },
         prefixText: "一個杯比一枝牙刷", suffixText: "。",
         options: ["輕", "重"], answer: "重",
         hint: "看看天平哪一邊向下沉，向下沉的那邊物件分量較大喔！",
@@ -61,7 +61,7 @@
       {
         id: "u7_q2", qNum: "2", type: "pill_choice", marks: 1,
         prompt: "觀察下圖的天平，選出正確的字詞：",
-        visual: { type: "balance_scale", tilt: -1, leftText: "⏰ 一個鬧鐘", rightText: "⌚ 一隻手錶" },
+        visual: { type: "balance_scale", tilt: -1, hanging: true, leftItems: [{ item: "alarm_clock" }], rightItems: [{ item: "watch" }] },
         prefixText: "一隻手錶比一個鬧鐘", suffixText: "。",
         options: ["輕", "重"], answer: "輕",
         hint: "看看天平哪一邊向上翹起，向上翹起的那邊物件比較不沉喔！",
@@ -69,19 +69,31 @@
       },
       {
         id: "u7_q3", qNum: "3", type: "fill", marks: 1,
-        prompt: "下圖天平處於平衡狀態，計算一罐茶葉的重量：",
-        visual: { type: "balance_scale", tilt: 0, leftText: "🍵茶葉罐+20g+20g", rightText: "100g + 50g" },
+        prompt: "下圖天平處於平衡狀態，觀察天平上的砝碼，計算一罐茶葉的重量：",
+        visual: {
+          type: "balance_scale",
+          tilt: 0,
+          hanging: false,
+          leftItems: [{ item: "tea_tin" }, { weight: "20g" }, { weight: "20g" }],
+          rightItems: [{ weight: "100g" }, { weight: "50g" }]
+        },
         template: "一罐茶葉重 {0} 克。", placeholders: ["輸入克數"], answers: [["110"]],
-        hint: "天平平衡表示左右一樣重！先算出右邊砝碼總重量，再減去左邊兩個二十克砝碼吧！",
-        explanation: "右邊共重 100 + 50 = 150 克；減去左邊的 20 + 20 = 40 克，得茶葉罐重 150 − 40 = 110 克。"
+        hint: "天平平衡表示左右一樣重！先算出右盤兩個砝碼的總重量，再減去左盤兩個小砝碼的重量吧！",
+        explanation: "右邊砝碼共重 100 + 50 = 150 克；減去左邊兩個 20 克砝碼（共 40 克），得茶葉罐重 150 − 40 = 110 克。"
       },
       {
         id: "u7_q4", qNum: "4", type: "fill", marks: 1,
-        prompt: "下圖天平處於平衡狀態，4 塊相同的曲奇放在左盤，計算每塊曲奇的重量：",
-        visual: { type: "balance_scale", tilt: 0, leftText: "🍪×4 + 2g×4", rightText: "100g+20g+20g" },
+        prompt: "下圖天平處於平衡狀態，左盤每塊曲奇的重量相同，計算每塊曲奇的重量：",
+        visual: {
+          type: "balance_scale",
+          tilt: 0,
+          hanging: false,
+          leftItems: [{ cookieCluster4: true }, { stack: ["2g", "2g", "2g", "2g"] }],
+          rightItems: [{ weight: "100g" }, { weight: "20g" }, { weight: "20g" }]
+        },
         template: "每塊曲奇重 {0} 克。", placeholders: ["輸入克數"], answers: [["33"]],
-        hint: "先算出右邊砝碼共重多少克，減去左邊四個兩克砝碼後，再平均分成四份就是每塊曲奇的重量！",
-        explanation: "右邊共重 100 + 20 + 20 = 140 克；減去左邊的 2 × 4 = 8 克，4 塊曲奇重 132 克；每塊重 132 ÷ 4 = 33 克。"
+        hint: "先數清楚右盤各砝碼合共多少克，減去左盤疊起來的小砝碼總重量後，再除以左盤曲奇的塊數！",
+        explanation: "右邊砝碼共重 100 + 20 + 20 = 140 克；減去左邊 4 個 2 克砝碼（共 8 克），4 塊曲奇共重 132 克；每塊重 132 ÷ 4 = 33 克。"
       },
       {
         id: "u7_q5", qNum: "5", type: "fill", marks: 1,
@@ -104,8 +116,8 @@
         prompt: "根據以下兩個天平，把物件 A、B、C 由重至輕排列（輸入英文字母）：",
         visual: {
           type: "dual_balance",
-          first: { tilt: 1, leftText: "A", rightText: "B" },
-          second: { tilt: -1, leftText: "C", rightText: "B" }
+          first: { tilt: 1, hanging: true, leftItems: [{ item: "letter_sphere", label: "A" }], rightItems: [{ item: "letter_cube", label: "B" }] },
+          second: { tilt: -1, hanging: true, leftItems: [{ item: "letter_cylinder", label: "C" }], rightItems: [{ item: "letter_cube", label: "B" }] }
         },
         template: "（最重） {0} ＞ {1} ＞ {2} （最輕）",
         placeholders: ["最重", "中間", "最輕"],
@@ -139,11 +151,17 @@
       },
       {
         id: "u7_q9b", qNum: "9(b)", type: "fill", marks: 1,
-        prompt: "下圖天平處於平衡狀態，計算一個南瓜的重量：",
-        visual: { type: "balance_scale", tilt: 0, leftText: "🎃 一個南瓜", rightText: "1kg + 500g + 500g" },
+        prompt: "下圖天平處於平衡狀態，觀察右盤的砝碼，計算一個南瓜的重量：",
+        visual: {
+          type: "balance_scale",
+          tilt: 0,
+          hanging: false,
+          leftItems: [{ item: "pumpkin" }],
+          rightItems: [{ weight: "1kg" }, { stack: ["500g", "500g"] }]
+        },
         template: "一個南瓜重 {0} 公斤。", placeholders: ["輸入公斤數"], answers: [["2"]],
-        hint: "兩個五百克合起來剛好是一公斤，再加上原本的一公斤砝碼，合共是多少公斤？",
-        explanation: "500 g + 500 g = 1000 g = 1 kg，再加上 1 kg，所以一個南瓜重 1 + 1 = 2 公斤。"
+        hint: "先把右盤兩個疊起來的克砝碼加起來換算成公斤，再加上旁邊的大砝碼，合共是多少公斤？",
+        explanation: "500 g + 500 g = 1000 g = 1 kg，再加上 1 kg 砝碼，所以一個南瓜重 1 + 1 = 2 公斤。"
       },
       {
         id: "u7_q10a", qNum: "10(a)", type: "fill", marks: 1,
@@ -229,7 +247,13 @@
       {
         id: "u7_q16", qNum: "16", type: "mc", marks: 1,
         prompt: "觀察下圖的天平，以下哪個最有可能是圖中這條魚的重量？",
-        visual: { type: "balance_scale", tilt: 1, leftText: "🐟 一條魚", rightText: "1 kg 砝碼" },
+        visual: {
+          type: "balance_scale",
+          tilt: 1,
+          hanging: true,
+          leftItems: [{ item: "fish" }],
+          rightItems: [{ weight: "1kg" }]
+        },
         options: [
           { key: "A", text: "600 g" },
           { key: "B", text: "1000 g" },
